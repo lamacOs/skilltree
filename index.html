@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="SkillTree – Entdecke Fähigkeiten. Meistere Challenges. Entwickle dich weiter.">
+  <title>SkillTree – Dein Fortschritt beginnt hier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard"><span class="brand-mark">S</span><span>skilltree</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span>Übersicht</button>
+        <button class="nav-item" data-page="explore"><span class="nav-icon">⌕</span>Entdecken</button>
+        <button class="nav-item" data-page="challenges"><span class="nav-icon">◇</span>Challenges <span class="nav-count" id="challengeCount">8</span></button>
+        <button class="nav-item" data-page="trees"><span class="nav-icon">⌘</span>Meine Skill-Bäume</button>
+        <button class="nav-item" data-page="achievements"><span class="nav-icon">✧</span>Erfolge</button>
+        <button class="nav-item" data-page="statistics"><span class="nav-icon">▥</span>Statistiken</button>
+      </nav>
+      <div class="workspace-label community-label">COMMUNITY</div>
+      <nav class="nav">
+        <button class="nav-item" data-page="community"><span class="nav-icon">◎</span>Community</button>
+        <button class="nav-item" data-page="groups"><span class="nav-icon">♧</span>Gruppen</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="upgrade-card"><div class="upgrade-icon">✦</div><strong>Mehr aus dir machen.</strong><p>Entdecke alle Möglichkeiten mit SkillTree Plus.</p><button class="upgrade-link" data-page="pricing">Pläne ansehen <span>→</span></button></div>
+        <button class="profile-mini" data-page="profile"><span class="avatar">L</span><span class="profile-mini-text"><strong>lamacOs</strong><small>Level 4 · Entdecker</small></span><span class="dots">···</span></button>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Menü">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbCurrent">Übersicht</strong></div>
+        <div class="top-actions"><span class="demo-pill"><i></i> DEMO-MODUS</span><button class="icon-button" title="Benachrichtigungen">♧<b></b></button><button class="avatar top-avatar" data-page="profile">L</button></div>
+      </header>
+      <div class="page-wrap" id="pageContent"></div>
+      <footer class="footer"><span>© 2026 SkillTree</span><span>Wachsen. Lernen. Entdecken.</span><span><a href="#" data-page="pricing">Pläne</a> · <a href="#" data-page="settings">Einstellungen</a></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="modalBackdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
+  <script src="app.js"></script>
+</body>
+</html>

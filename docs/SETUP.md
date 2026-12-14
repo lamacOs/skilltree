@@ -26,7 +26,7 @@ Cloudflare Secrets:
 - `FIREBASE_PRIVATE_KEY` (PEM; als Secret speichern)
 - `FIREBASE_PROJECT_ID`
 
-Setze `FIREBASE_PROJECT_ID` auch in `wrangler.toml`. Passe die RTDB-URL in `worker/index.js` an, falls deine Datenbank nicht auf dem Standardhost `PROJECT-default-rtdb.firebaseio.com` liegt.
+Setze `FIREBASE_PROJECT_ID` und `FIREBASE_DATABASE_URL` in `wrangler.toml`. Die Datenbank-URL findest du in der Firebase-Realtime-Database-Konsole. Der Worker verwendet diese URL direkt.
 
 ## 4. Worker bereitstellen
 

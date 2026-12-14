@@ -1,5 +1,5 @@
 import { register, login, resetPassword, watchAuth } from "./client.js";
-const $=s=>document.querySelector(s);let mode="login";
+const $=s=>document.querySelector(s),$=s=>[...document.querySelectorAll(s)];let mode="login";
 watchAuth(user=>{if(user)location.replace("index.html")});
 function setMode(next){mode=next;$$("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));$("#nameField").hidden=mode!=="register";$("#authTitle").textContent=mode==="login"?"Willkommen zurück.":"Dein SkillTree beginnt hier.";$("#authSubtitle").textContent=mode==="login"?"Melde dich an und mach dort weiter, wo du aufgehört hast.":"Erstelle dein Konto und halte deinen Fortschritt fest." ;$("#submitBtn").textContent=mode==="login"?"Anmelden →":"Kostenloses Konto erstellen →";$("#forgotBtn").hidden=mode!=="login";$("#password").autocomplete=mode==="login"?"current-password":"new-password";$("#passwordNote").textContent=mode==="register"?"Mindestens 8 Zeichen. Verwende ein sicheres, einzigartiges Passwort.":"Mindestens 8 Zeichen."}
 function showError(message){$("#errorBox").textContent=message;$("#errorBox").style.display="block";$("#successBox").style.display="none"}

@@ -2,54 +2,47 @@
 
 **Entdecke Fähigkeiten. Meistere Challenges. Entwickle dich weiter.**
 
-SkillTree ist eine gamifizierte Lernplattform: Menschen bauen Fähigkeiten durch praktische Challenges auf, verfolgen ihren Fortschritt in Skill-Bäumen und sammeln XP.
+SkillTree ist eine Challenge-basierte Lernplattform. Fähigkeiten werden in Skill-Bäumen strukturiert, durch praktische Aufgaben trainiert und mit nachvollziehbarem Fortschritt sichtbar gemacht.
 
 ## Aktueller Stand
 
-Die erste Repository-Version ist ein interaktiver Frontend-Prototyp im lokalen Demo-Modus.
+### Frontend
+- Responsive Dashboard, Challenge-Katalog, Skill-Bäume, Erfolge und Statistiken
+- Free-/Plus-/Pro-Produktübersicht (Premium noch ohne Zahlung)
+- Firebase-E-Mail-Registrierung und Anmeldung
+- E-Mail-Verifizierung und Passwort-Reset
+- Abmeldung
+- Dashboard lädt XP und Challenge-Abschlüsse über die API
 
-- Dashboard mit XP, Level, Fortschritt und Empfehlungen
-- Challenge-Katalog mit Kategorien und Schwierigkeitsgraden
-- Challenges abschließen und XP sammeln
-- Skill-Bäume anlegen und Fortschritt visualisieren
-- Erfolge und Statistiken
-- Profil bearbeiten
-- Free-, Plus- und Pro-Übersicht
-- Lokale Speicherung über `localStorage`
-- Responsive Layout für Desktop und Mobilgeräte
+### Backend
+- Cloudflare Worker mit API-Routen
+- Prüfung von Firebase-ID-Tokens
+- Firebase Realtime Database REST-Anbindung über Service Account
+- Serverseitige Challenge-Liste und XP-Belohnungen
+- Einmalige Challenge-Abschlüsse mit ETag/If-Match
+- XP und Level werden aus dem Abschluss-Ledger berechnet
+- Firebase-Regeln sind standardmäßig geschlossen
 
-## Lokal starten
+## Setup
 
-Einfach `index.html` im Browser öffnen oder das Repository mit einem statischen lokalen Server bereitstellen.
+Folge vollständig der Anleitung in [docs/SETUP.md](docs/SETUP.md).
 
-## Wichtige Hinweise
+1. Firebase-Projekt, Authentication und Realtime Database einrichten.
+2. `firebase/config.example.js` nach `firebase/config.js` kopieren und die Web-App-Werte eintragen.
+3. Firebase-Datenbankregeln aus `firebase/database.rules.json` veröffentlichen.
+4. Cloudflare Worker-Secrets für den dedizierten Firebase-Service-Account setzen.
+5. `FIREBASE_PROJECT_ID`, `FIREBASE_DATABASE_URL` und `APP_ORIGIN` in `wrangler.toml` konfigurieren.
+6. Mit `npm install`, `npx wrangler login` und `npm run deploy` bereitstellen.
 
-- Es gibt aktuell **keine Anmeldung, Cloud-Synchronisierung oder Zahlungsabwicklung**.
-- Demo-Fortschritt wird ausschließlich lokal im Browser gespeichert und ist nicht geräteübergreifend.
-- Plus/Pro sind Vorschau-Pläne. Es werden keine Zahlungen ausgelöst.
-- XP-Vergabe und Challenge-Abschluss sind im Demo-Frontend nicht manipulationssicher. Vor einem öffentlichen Produkt müssen Belohnungen serverseitig validiert werden.
-- Keine echten Nutzer- oder Zahlungsdaten in dieser Demo speichern.
+## Sicherheitsgrenzen
 
-## Geplante Architektur
+- Niemals Service-Account-Schlüssel oder private Schlüssel committen oder im Browser verwenden.
+- Firebase-Web-Konfigurationswerte sind keine Service-Account-Geheimnisse.
+- Der Worker muss mit einem dedizierten Service Account mit minimal notwendigen DB-Rechten laufen.
+- Challenge-Abschlüsse sind derzeit Selbstbestätigungen (`self_reported`), keine unabhängigen Kompetenznachweise.
+- Die API braucht vor öffentlichem Einsatz Rate-Limits, Monitoring, Abuse-Schutz und Tests.
+- Das Projekt ist noch nicht vollständig produktionsreif; insbesondere Datenschutz, Kontolöschung, Moderation, Backups und rechtliche Dokumente müssen vor öffentlichem Start ergänzt werden.
 
-- Frontend: HTML, CSS, JavaScript (PWA-fähig)
-- Hosting: Cloudflare Pages
-- API: Cloudflare Workers
-- Authentifizierung: Firebase Authentication
-- Datenbank: Firebase Realtime Database
-- Keine kostenpflichtigen APIs als Voraussetzung
+## Geplante Module
 
-## Roadmap
-
-1. Authentifizierung und Profile
-2. Sichere Datenstruktur und Firebase Rules
-3. Serverseitige Challenge-Abschlüsse und XP-Vergabe
-4. Skill-Tree-Editor und Creator-Challenges
-5. Community, Gruppen und Moderation
-6. Export, Portfolio und Statistiken
-7. Sichere Premium-Entitlements
-8. Zahlungsanbieter erst nach rechtlicher und organisatorischer Klärung
-
-## Lizenz
-
-Noch nicht festgelegt.
+Community, Gruppen, Creator-Challenges, Portfolio, Export, differenzierte Verifikation, Premium-Entitlements und Moderation.
